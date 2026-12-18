@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FullFast Demo App | DevSecOps Lab</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <strong>TERABITS</strong>
+        <span>DEVSECOPS LAB</span>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="check" aria-hidden="true">&#10003;</div>
+            <p class="eyebrow">PROJETO INTEGRADOR FAP 2026</p>
+            <h1>FullFast Demo App</h1>
+            <p>Do código ao ar com segurança e automação.</p>
+            <span class="badge">Aplicação em execução</span>
+        </section>
+
+        <section class="grid" aria-label="Estado da aplicação">
+            <article>
+                <span>Status</span>
+                <strong class="green">{{ info.status }}</strong>
+            </article>
+            <article>
+                <span>Versão</span>
+                <strong>v{{ info.version }}</strong>
+            </article>
+            <article>
+                <span>Ambiente</span>
+                <strong>{{ info.environment }}</strong>
+            </article>
+            <article>
+                <span>Health Check</span>
+                <strong class="green" id="health">Verificando...</strong>
+            </article>
+            <article>
+                <span>Variável secreta</span>
+                <strong>
+                    {{ "Configurada" if info.secret_configured
+                       else "Não configurada" }}
+                </strong>
+            </article>
+            <article>
+                <span>Infraestrutura</span>
+                <strong>{{ info.infrastructure }}</strong>
+            </article>
+        </section>
+
+        <section class="details">
+            <h2>Laboratório de validação</h2>
+            <p>
+                Aplicação desenvolvida para validar o ciclo de
+                publicação, gerenciamento de segredos e rollback
+                da plataforma FullFast.
+            </p>
+            <div class="stack">
+                <span>Python</span>
+                <span>Flask</span>
+                <span>Gunicorn</span>
+                <span>Docker</span>
+                <span>GitHub Actions</span>
+                <span>GHCR</span>
+            </div>
+        </section>
+
+        <nav aria-label="Endpoints da aplicação">
+            <a href="/health">Health Check</a>
+            <a href="/api/version">Versão API</a>
+            <a href="/api/status">Status API</a>
+        </nav>
+    </main>
+
+    <footer>
+        Alexsandra Tavares | DevOps e DevSecOps | FAP 2026
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/status.js') }}"
+            defer></script>
+</body>
+</html>
+
